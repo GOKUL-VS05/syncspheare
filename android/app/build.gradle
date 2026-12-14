@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+def buildConfigValue = { String propertyName, String environmentName ->
+    def value = project.findProperty(propertyName) ?: System.getenv(environmentName) ?: ''
+    "\"${value.toString().replace('\\', '\\\\').replace('"', '\\\"')}\""
+}
+
+android {
+    namespace 'com.syncsphere.android'
+    compileSdk 35
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'com.syncsphere.android'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'BACKEND_WS_URL', buildConfigValue('BACKEND_WS_URL', 'SYNCSPHERE_BACKEND_WS_URL')
+        buildConfigField 'String', 'TURN_URL', buildConfigValue('TURN_URL', 'SYNCSPHERE_TURN_URL')
+        buildConfigField 'String', 'TURN_USERNAME', buildConfigValue('TURN_USERNAME', 'SYNCSPHERE_TURN_USERNAME')
+        buildConfigField 'String', 'TURN_CREDENTIAL', buildConfigValue('TURN_CREDENTIAL', 'SYNCSPHERE_TURN_CREDENTIAL')
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.core:core-ktx:1.15.0'
+    implementation 'io.github.webrtc-sdk:android:150.7871.01'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+}

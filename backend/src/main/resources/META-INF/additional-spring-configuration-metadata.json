@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Secret used to sign SyncSphere JWTs."
+    },
+    {
+      "name": "app.websocket.public-url",
+      "type": "java.lang.String",
+      "description": "Public WebSocket URL advertised to clients."
+    },
+    {
+      "name": "app.websocket.allowed-origins",
+      "type": "java.lang.String",
+      "description": "Pipe-separated browser origins allowed to connect to the WebSocket endpoint."
+    }
+  ]
+}

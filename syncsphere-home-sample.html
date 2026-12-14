@@ -1,0 +1,154 @@
+<div id="syncsphere-home-sample" aria-label="SyncSphere desktop landing page preview">
+  <style>
+    #syncsphere-home-sample {
+      --ss-champagne: #f7e7ce;
+      --ss-champagne-light: #fff8ec;
+      --ss-navy: #102a43;
+      --ss-navy-deep: #0b1f3a;
+      --ss-navy-soft: #294b67;
+      --ss-orange: #f28c28;
+      --ss-orange-deep: #d96f16;
+      --ss-white: #fffdf8;
+      --ss-line: rgba(16, 42, 67, .14);
+      color: var(--ss-navy);
+      background: var(--ss-champagne);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    #syncsphere-home-sample * { box-sizing: border-box; }
+    #syncsphere-home-sample button { font: inherit; }
+    #syncsphere-home-sample .ss-shell { max-width: 1240px; margin: 0 auto; padding: 28px 42px 54px; }
+    #syncsphere-home-sample .ss-header { display: flex; align-items: center; gap: 34px; }
+    #syncsphere-home-sample .ss-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ss-navy-deep); font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    #syncsphere-home-sample .ss-brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; color: var(--ss-white); background: var(--ss-navy); box-shadow: 5px 5px 0 var(--ss-orange); }
+    #syncsphere-home-sample .ss-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; color: var(--ss-navy-soft); font-size: .86rem; font-weight: 650; }
+    #syncsphere-home-sample .ss-nav a { color: inherit; text-decoration: none; }
+    #syncsphere-home-sample .ss-login { padding: 10px 16px; border: 1px solid var(--ss-line); border-radius: 10px; color: var(--ss-navy); background: transparent; cursor: pointer; }
+    #syncsphere-home-sample .ss-hero { display: grid; grid-template-columns: .88fr 1.12fr; gap: 54px; align-items: center; padding: 82px 0 78px; }
+    #syncsphere-home-sample .ss-eyebrow { margin: 0 0 18px; color: var(--ss-orange-deep); font-size: .72rem; font-weight: 800; letter-spacing: .16em; }
+    #syncsphere-home-sample h1 { max-width: 570px; margin: 0; color: var(--ss-navy-deep); font-size: clamp(2.8rem, 5.4vw, 5.2rem); line-height: .98; letter-spacing: -.065em; }
+    #syncsphere-home-sample .ss-copy > p:not(.ss-eyebrow) { max-width: 500px; margin: 24px 0 0; color: var(--ss-navy-soft); font-size: 1.05rem; line-height: 1.65; }
+    #syncsphere-home-sample .ss-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    #syncsphere-home-sample .ss-primary, #syncsphere-home-sample .ss-secondary { display: inline-flex; align-items: center; gap: 9px; padding: 13px 18px; border-radius: 11px; font-weight: 750; cursor: pointer; }
+    #syncsphere-home-sample .ss-primary { border: 1px solid var(--ss-navy); color: var(--ss-white); background: var(--ss-navy); box-shadow: 5px 5px 0 var(--ss-orange); }
+    #syncsphere-home-sample .ss-secondary { border: 1px solid var(--ss-line); color: var(--ss-navy); background: rgba(255,253,248,.45); }
+    #syncsphere-home-sample .ss-trust { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 27px; color: var(--ss-navy-soft); font-size: .78rem; font-weight: 650; }
+    #syncsphere-home-sample .ss-trust span { display: inline-flex; align-items: center; gap: 7px; }
+    #syncsphere-home-sample .ss-product { position: relative; min-width: 0; padding: 16px; border: 1px solid rgba(16,42,67,.17); border-radius: 22px; background: var(--ss-navy-deep); box-shadow: 18px 18px 0 rgba(242,140,40,.68); transform: rotate(1.2deg); }
+    #syncsphere-home-sample .ss-window-bar { display: flex; align-items: center; gap: 7px; padding: 4px 5px 14px; color: #b6c8d8; font-size: .7rem; }
+    #syncsphere-home-sample .ss-dot { width: 7px; height: 7px; border-radius: 50%; background: #e5a055; }
+    #syncsphere-home-sample .ss-dot:nth-child(2) { background: #f6d08b; }
+    #syncsphere-home-sample .ss-dot:nth-child(3) { background: #8db294; }
+    #syncsphere-home-sample .ss-window { display: grid; grid-template-columns: 136px 1fr; min-height: 360px; overflow: hidden; border-radius: 14px; background: var(--ss-champagne-light); }
+    #syncsphere-home-sample .ss-side { padding: 20px 12px; color: #c5d2dc; background: #122f4c; }
+    #syncsphere-home-sample .ss-side-label { margin: 0 10px 15px; color: #839db5; font-size: .64rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    #syncsphere-home-sample .ss-side-item { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 8px; font-size: .74rem; font-weight: 650; }
+    #syncsphere-home-sample .ss-side-item.active { color: var(--ss-navy); background: var(--ss-champagne); }
+    #syncsphere-home-sample .ss-main { padding: 22px; min-width: 0; }
+    #syncsphere-home-sample .ss-main-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    #syncsphere-home-sample .ss-main h2 { margin: 0; color: var(--ss-navy-deep); font-size: 1.15rem; letter-spacing: -.03em; }
+    #syncsphere-home-sample .ss-status { display: inline-flex; align-items: center; gap: 6px; color: #2f7d55; font-size: .66rem; font-weight: 800; }
+    #syncsphere-home-sample .ss-status i { width: 7px; height: 7px; border-radius: 50%; background: #41a86d; }
+    #syncsphere-home-sample .ss-device { display: grid; grid-template-columns: 1fr 104px; gap: 18px; align-items: center; margin-top: 18px; padding: 16px; border: 1px solid var(--ss-line); border-radius: 13px; background: var(--ss-white); }
+    #syncsphere-home-sample .ss-device h3 { margin: 0; color: var(--ss-navy-deep); font-size: .93rem; }
+    #syncsphere-home-sample .ss-device p { margin: 7px 0 13px; color: var(--ss-navy-soft); font-size: .7rem; line-height: 1.45; }
+    #syncsphere-home-sample .ss-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; color: var(--ss-orange-deep); background: #fff0dc; font-size: .62rem; font-weight: 800; }
+    #syncsphere-home-sample .ss-phone { display: flex; flex-direction: column; gap: 4px; height: 170px; padding: 5px; border: 4px solid #1b2f42; border-radius: 18px; background: #071522; box-shadow: 0 8px 16px rgba(16,42,67,.17); }
+    #syncsphere-home-sample .ss-phone-top { height: 7px; border-radius: 8px; background: #1c3d58; }
+    #syncsphere-home-sample .ss-phone-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 7px; border-radius: 10px; background: linear-gradient(160deg, #e6bb83, #89583f 45%, #16344b); }
+    #syncsphere-home-sample .ss-bubble { width: 66%; padding: 5px 6px; border-radius: 6px 6px 6px 1px; color: #edf7ee; background: #216848; font-size: .45rem; }
+    #syncsphere-home-sample .ss-bubble.right { align-self: flex-end; border-radius: 6px 6px 1px 6px; background: #237d5d; }
+    #syncsphere-home-sample .ss-phone-nav { height: 12px; border-radius: 5px; background: #222d38; }
+    #syncsphere-home-sample .ss-quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    #syncsphere-home-sample .ss-quick { padding: 13px 12px; border: 1px solid var(--ss-line); border-radius: 11px; color: var(--ss-navy-soft); background: rgba(255,255,255,.55); }
+    #syncsphere-home-sample .ss-quick i { color: var(--ss-orange-deep); }
+    #syncsphere-home-sample .ss-quick strong { display: block; margin-top: 8px; color: var(--ss-navy-deep); font-size: .68rem; }
+    #syncsphere-home-sample .ss-quick span { display: block; margin-top: 3px; font-size: .58rem; }
+    #syncsphere-home-sample .ss-feature-band { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding: 28px 0 0; border-top: 1px solid rgba(16,42,67,.18); }
+    #syncsphere-home-sample .ss-feature { display: flex; gap: 13px; }
+    #syncsphere-home-sample .ss-feature-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--ss-navy); background: #f6c98e; }
+    #syncsphere-home-sample .ss-feature h3 { margin: 0; color: var(--ss-navy-deep); font-size: .85rem; }
+    #syncsphere-home-sample .ss-feature p { margin: 5px 0 0; color: var(--ss-navy-soft); font-size: .72rem; line-height: 1.45; }
+    #syncsphere-home-sample [data-lucide] { width: 16px; height: 16px; }
+    @media (max-width: 900px) {
+      #syncsphere-home-sample .ss-shell { padding: 24px 24px 42px; }
+      #syncsphere-home-sample .ss-hero { grid-template-columns: 1fr; gap: 42px; padding: 58px 0; }
+      #syncsphere-home-sample .ss-product { max-width: 680px; width: 100%; margin: 0 auto; }
+    }
+    @media (max-width: 620px) {
+      #syncsphere-home-sample .ss-shell { padding: 20px 16px 34px; }
+      #syncsphere-home-sample .ss-nav a { display: none; }
+      #syncsphere-home-sample .ss-hero { padding: 44px 0 54px; }
+      #syncsphere-home-sample h1 { font-size: 3rem; }
+      #syncsphere-home-sample .ss-window { grid-template-columns: 1fr; }
+      #syncsphere-home-sample .ss-side { display: none; }
+      #syncsphere-home-sample .ss-window-bar { padding-bottom: 9px; }
+      #syncsphere-home-sample .ss-main { padding: 16px; }
+      #syncsphere-home-sample .ss-device { grid-template-columns: 1fr; }
+      #syncsphere-home-sample .ss-phone { width: 108px; margin: 0 auto; }
+      #syncsphere-home-sample .ss-quick-row, #syncsphere-home-sample .ss-feature-band { grid-template-columns: 1fr; }
+      #syncsphere-home-sample .ss-feature-band { gap: 20px; }
+    }
+  </style>
+
+  <div class="ss-shell">
+    <header class="ss-header">
+      <div class="ss-brand"><span class="ss-brand-mark"><i data-lucide="orbit" aria-hidden="true"></i></span>SyncSphere</div>
+      <nav class="ss-nav" aria-label="Landing page navigation">
+        <a href="#ss-how">How it works</a>
+        <a href="#ss-security">Security</a>
+        <button class="ss-login" type="button">Log in</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="ss-hero">
+        <div class="ss-copy">
+          <p class="ss-eyebrow">YOUR DEVICES, IN SYNC</p>
+          <h1>One calm space for every screen.</h1>
+          <p>Move files, mirror your Android phone, and control it from Windows with a secure one-time pairing.</p>
+          <div class="ss-actions">
+            <button class="ss-primary" type="button">Get started <i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+            <button class="ss-secondary" type="button">See how it works <i data-lucide="play-circle" aria-hidden="true"></i></button>
+          </div>
+          <div class="ss-trust">
+            <span><i data-lucide="qr-code" aria-hidden="true"></i> One-time QR pairing</span>
+            <span><i data-lucide="shield-check" aria-hidden="true"></i> Private by design</span>
+          </div>
+        </div>
+
+        <section class="ss-product" aria-label="SyncSphere dashboard preview">
+          <div class="ss-window-bar"><i class="ss-dot"></i><i class="ss-dot"></i><i class="ss-dot"></i><span style="margin-left:6px">SyncSphere desktop</span></div>
+          <div class="ss-window">
+            <aside class="ss-side" aria-label="Dashboard navigation preview">
+              <p class="ss-side-label">Workspace</p>
+              <div class="ss-side-item active"><i data-lucide="home" aria-hidden="true"></i> Home</div>
+              <div class="ss-side-item"><i data-lucide="upload" aria-hidden="true"></i> Uploads</div>
+              <div class="ss-side-item"><i data-lucide="folder" aria-hidden="true"></i> My files</div>
+              <div class="ss-side-item"><i data-lucide="smartphone" aria-hidden="true"></i> Remote access</div>
+            </aside>
+            <div class="ss-main">
+              <div class="ss-main-head"><div><h2>Connected devices</h2><span style="display:block;margin-top:4px;color:#55718a;font-size:.66rem">Your private device workspace</span></div><span class="ss-status"><i></i> Online</span></div>
+              <div class="ss-device">
+                <div><h3>Android phone</h3><p>Ready for files, mirroring, clipboard, and remote control.</p><span class="ss-chip"><i data-lucide="link-2" aria-hidden="true"></i> Paired securely</span></div>
+                <div class="ss-phone" aria-label="Android phone preview"><div class="ss-phone-top"></div><div class="ss-phone-content"><span class="ss-bubble">Hello from desktop</span><span class="ss-bubble right">Files are ready</span></div><div class="ss-phone-nav"></div></div>
+              </div>
+              <div class="ss-quick-row">
+                <div class="ss-quick"><i data-lucide="monitor-play" aria-hidden="true"></i><strong>Screen mirror</strong><span>View live</span></div>
+                <div class="ss-quick"><i data-lucide="mouse-pointer-2" aria-hidden="true"></i><strong>Remote access</strong><span>Control phone</span></div>
+                <div class="ss-quick"><i data-lucide="file-up" aria-hidden="true"></i><strong>Share files</strong><span>Move instantly</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="ss-feature-band" id="ss-how" aria-label="SyncSphere benefits">
+        <div class="ss-feature"><span class="ss-feature-icon"><i data-lucide="zap" aria-hidden="true"></i></span><div><h3>Simple to start</h3><p>Log in, scan once, and your devices are ready.</p></div></div>
+        <div class="ss-feature"><span class="ss-feature-icon"><i data-lucide="layers-3" aria-hidden="true"></i></span><div><h3>Everything together</h3><p>Files, clipboard, mirroring, and control in one workspace.</p></div></div>
+        <div class="ss-feature" id="ss-security"><span class="ss-feature-icon"><i data-lucide="lock-keyhole" aria-hidden="true"></i></span><div><h3>Built for trust</h3><p>Pairing, login, and permissions keep access in your hands.</p></div></div>
+      </section>
+    </main>
+  </div>
+</div>

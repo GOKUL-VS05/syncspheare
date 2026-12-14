@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F7E7CE</color>
+    <color name="sync_navy">#0B1F3A</color>
+    <color name="sync_orange">#D96F16</color>
+    <color name="sync_champagne">#F7E7CE</color>
+    <color name="sync_surface">#FFF8EC</color>
+    <color name="sync_white">#FFFDF8</color>
+</resources>

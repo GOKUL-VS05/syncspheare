@@ -71,8 +71,9 @@ function PairedDashboard({ onPairedChange }) {
           <div className="top-grid" id="upload">
             <UploadForm devices={pairedDevices} />
             <section className="card summary-card">
-              <h2>Peer-to-peer</h2>
-              <p className="muted">WebRTC encrypts the connection between devices. The backend is used only to exchange connection details.</p>
+              <h2>AirDrop-style automatic receiving</h2>
+              <p className="muted">Send in either direction after pairing. The receiving device automatically accepts the transfer and saves the completed file—there is no Accept/Reject step. Files are saved to Downloads/SyncSphere on Windows (Electron) and Android. Both devices must be online, and SyncSphere must be running on the desktop.</p>
+              <p className="muted">WebRTC encrypts the direct connection. The backend only exchanges connection details; file contents are not uploaded to SyncSphere.</p>
             </section>
           </div>
         </>}

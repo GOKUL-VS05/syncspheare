@@ -36,6 +36,23 @@ flowchart TD
     O --> P
 ```
 
+## Automatic AirDrop-style file transfer
+
+Pair the Android phone and Windows desktop once. After pairing, either device can start a direct transfer to the other without asking the receiver to accept it. The receiving side automatically completes the WebRTC DataChannel handshake, validates the received byte count, saves the file, and shows a completion notification.
+
+```mermaid
+flowchart TD
+    A[Paired Android and Windows devices] --> B[Sender selects a file]
+    B --> C[Backend relays WebRTC offer and answer]
+    C --> D[Direct encrypted WebRTC DataChannel]
+    D --> E[Receiver automatically accepts]
+    E --> F[Receive and validate all file chunks]
+    F --> G[Save to Downloads/SyncSphere]
+    G --> H[Show file-received notification]
+```
+
+Windows Electron saves received files to the user's `Downloads/SyncSphere` folder. Android saves them to `Downloads/SyncSphere` using MediaStore on modern Android versions. There is no Accept/Reject prompt and no cloud file copy or offline queue. Both devices must be online at the same time; the Windows desktop app must be running, while Android keeps its paired-transfer foreground service active. Transfers are limited to 5 GB per file and require working STUN/TURN connectivity.
+
 ## Request and connection flow
 
 ```mermaid

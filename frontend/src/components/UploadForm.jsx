@@ -45,6 +45,7 @@ export default function UploadForm({ onUploaded, devices = [] }) {
 
   return <form className="card upload-card" onSubmit={submit} id="upload">
     <h2>Send files directly</h2>
+    <p className="muted" role="note">Automatic receiving is enabled for paired devices. Incoming files are saved without an Accept/Reject prompt.</p>
     <label className={`dropzone ${dragging ? "drag" : ""}`} onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={event => { event.preventDefault(); setDragging(false); pick(event.dataTransfer.files); }}>
       <input ref={inputRef} type="file" multiple onChange={event => pick(event.target.files)} disabled={busy} />
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16" /></svg>
